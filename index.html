@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Meneses | Electrical Engineering, University of Florida</title>
+<meta name="claude:search" content="One-page personal portfolio website for an electrical engineering student, with Verilog hardware projects, waveforms, skills, education and contact links. Serif headings on a light page with green accents.">
+<meta name="description" content="Daniel Meneses, electrical engineering student at the University of Florida. Verilog RTL design and verification projects: UART, ALU, FSM, debouncer.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://dannymeneses9.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dannymeneses9.github.io/">
+<meta property="og:title" content="Daniel Meneses | Electrical Engineering, University of Florida">
+<meta property="og:description" content="Verilog RTL design and verification projects: UART, ALU, FSM and debouncer, each with a self-checking testbench.">
+<meta property="og:image" content="https://dannymeneses9.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600&family=Source+Code+Pro:wght@400;600&display=swap">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --surface: #ffffff;
+    --text: #1d232b;
+    --muted: #5b6672;
+    --line: #e3e0d8;
+    --accent: #0b6e4f;
+    --accent-soft: #e6f2ed;
+    --mono: "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+    --sans: "Source Sans 3", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --head: "Source Serif 4", Georgia, "Times New Roman", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12161b;
+      --surface: #1a2027;
+      --text: #e6e9ec;
+      --muted: #9aa5b1;
+      --line: #2a323b;
+      --accent: #4cc497;
+      --accent-soft: #1c2f29;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
+  nav .brand { font-family: var(--mono); font-weight: 600; color: var(--text); font-size: 15px; }
+  nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; font-size: 15px; }
+  nav ul a { color: var(--muted); }
+  nav ul a:hover { color: var(--text); text-decoration: none; }
+
+  header { padding: 88px 0 56px; }
+  .kicker { font-family: var(--mono); color: var(--accent); font-size: 14px; letter-spacing: .02em; margin: 0 0 14px; }
+  h1 { font-size: 48px; line-height: 1.1; margin: 0 0 18px; letter-spacing: -.02em; }
+  .lede { font-size: 20px; color: var(--muted); max-width: 640px; margin: 0 0 30px; }
+  .lede strong { color: var(--text); font-weight: 600; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; padding: 10px 18px; border-radius: 6px;
+    border: 1px solid var(--line); color: var(--text); background: var(--surface);
+    font-size: 15px; font-weight: 500;
+  }
+  .btn:hover { border-color: var(--accent); text-decoration: none; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .btn.primary { color: #0d1a15; } }
+
+  section { padding: 48px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 14px; font-family: var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 24px; font-weight: 600; }
+  h1, h3 { font-family: var(--head); }
+  h3 { font-size: 21px; margin: 0; letter-spacing: -.01em; }
+  p { margin: 0 0 14px; }
+
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 24px; }
+  .fact { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .fact .k { font-size: 13px; color: var(--muted); }
+  .fact .v { font-weight: 600; }
+
+  .project { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 26px 28px; margin-bottom: 20px; }
+  .project .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+  .project .date { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .project .summary { color: var(--muted); margin-bottom: 14px; }
+  .project ul { margin: 0 0 16px; padding-left: 20px; }
+  .project li { margin-bottom: 6px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tag { font-family: var(--mono); font-size: 12.5px; background: var(--accent-soft); color: var(--accent); padding: 3px 9px; border-radius: 4px; }
+  .project .links { font-size: 15px; font-weight: 500; }
+  figure { margin: 4px 0 18px; }
+  figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; display: block; }
+  figcaption { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+  .diagram { font-family: var(--mono); font-size: 13.5px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; overflow-x: auto; white-space: pre; margin: 0 0 16px; }
+
+  .approach { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .approach div { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; }
+  .approach b { display: block; margin-bottom: 4px; }
+  .approach span { color: var(--muted); font-size: 15.5px; }
+
+  .skills { display: grid; grid-template-columns: 170px 1fr; gap: 10px 20px; margin: 0; }
+  .skills dt { font-weight: 600; }
+  .skills dd { margin: 0; color: var(--muted); }
+
+  .edu .top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .edu .date { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .edu p { color: var(--muted); margin: 6px 0 0; }
+  .edu p b { color: var(--text); font-weight: 600; }
+
+  .edu h3.sub { font-size: 18px; margin: 30px 0 10px; }
+  .courses { width: 100%; border-collapse: collapse; font-size: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .courses th { text-align: left; font-size: 13px; font-weight: 600; color: var(--muted); padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  .courses td { padding: 9px 16px; border-bottom: 1px solid var(--line); }
+  .courses tr:last-child td { border-bottom: 0; }
+  .courses td:nth-child(2) { color: var(--muted); white-space: nowrap; }
+  .courses .g { font-weight: 600; text-align: right; white-space: nowrap; }
+  .courses th:last-child { text-align: right; }
+  .courses .g.ip { font-weight: 400; color: var(--muted); }
+  @media (max-width: 640px) { .courses { font-size: 14.5px; } .courses th, .courses td { padding: 8px 10px; } }
+
+  .about { max-width: 680px; }
+  .about p { font-size: 18px; }
+
+  .contact p { font-size: 19px; }
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    nav ul { gap: 14px; font-size: 14px; }
+    nav .brand { display: none; }
+    header { padding: 56px 0 40px; }
+    h1 { font-size: 36px; }
+    .lede { font-size: 18px; }
+    .project { padding: 20px; }
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .skills { grid-template-columns: 1fr; gap: 2px; }
+    .skills dd { margin-bottom: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">daniel_meneses</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap">
+    <p class="kicker">Electrical Engineering, University of Florida</p>
+    <h1>Daniel Meneses</h1>
+    <p class="lede">I design and verify digital hardware in <strong>Verilog</strong>, and every design I build has a self-checking testbench. I'm looking for a <strong>Summer 2027 internship</strong>.</p>
+    <div class="buttons">
+      <a class="btn primary" href="assets/Daniel_Meneses_Resume.pdf">Resume (PDF)</a>
+      <a class="btn" href="https://github.com/dannymeneses9">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/menesesdaniel1">LinkedIn</a>
+      <a class="btn" href="mailto:menesesdaniel@ufl.edu">Email</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="k">Degree</div><div class="v">BS Electrical Engineering</div></div>
+      <div class="fact"><div class="k">Graduating</div><div class="v">May 2029</div></div>
+      <div class="fact"><div class="k">GPA</div><div class="v">3.82</div></div>
+      <div class="fact"><div class="k">Focus</div><div class="v">RTL design and verification</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <div class="about">
+      <p>I'm an electrical engineering student at the University of Florida, and most of my time outside class goes into digital design in Verilog. I have been spending a lot of my free time building projects, and have been enjoying learning.</p>
+      <p>I build each design one block at a time and give every one a self-checking testbench. Then I break it on purpose to make sure the tests catch the bug. Right now, I'm bringing my UART up on a Basys 3 FPGA board.</p>
+      <p>Outside engineering, I captained my high school varsity soccer team and have worked at a busy restaurant for three years. Both taught me to stay calm and work as a team under pressure. I'm also a member of IEEE, SHPE and the Audio Engineering Society at UF.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+
+    <article class="project">
+      <div class="top"><h3>UART Transmitter and Receiver</h3><span class="date">Dec 2026</span></div>
+      <p class="summary">The serial link an FPGA uses to talk to a PC: 8N1 frames at 115200 baud from a 100 MHz clock.</p>
+      <div class="tags"><span class="tag">Verilog</span><span class="tag">Icarus Verilog</span><span class="tag">GTKWave</span><span class="tag">Git</span></div>
+      <figure>
+        <img src="assets/uart-waveform.png" alt="GTKWave waveform of one UART frame: start bit, eight data bits LSB first, and stop bit on the tx line">
+        <figcaption>One frame on the serial line in GTKWave: start bit, 8 data bits LSB first, stop bit.</figcaption>
+      </figure>
+      <ul>
+        <li>Built a baud tick generator plus transmitter and receiver state machines</li>
+        <li>Receiver uses a 2-FF synchronizer, a half-bit start-glitch check, mid-bit sampling and framing-error detection</li>
+        <li>Self-checking testbench for each module, plus a TX-to-RX loopback test over all 256 byte values</li>
+        <li>Cycle-exact checks caught an off-by-one in the baud counter that stretched every bit by one clock</li>
+        <li>Proved the tests catch bugs by breaking the design on purpose (MSB-first order, unlatched input, no glitch filter)</li>
+      </ul>
+      <div class="links"><a href="https://github.com/dannymeneses9/verilog-projects/tree/main/uart">Code and README on GitHub</a></div>
+    </article>
+
+    <article class="project">
+      <div class="top"><h3>Parameterized ALU</h3><span class="date">Dec 2026</span></div>
+      <p class="summary">An 8-operation arithmetic logic unit with a configurable data width and four status flags.</p>
+      <div class="tags"><span class="tag">Verilog</span><span class="tag">Icarus Verilog</span><span class="tag">GTKWave</span><span class="tag">Git</span></div>
+      <ul>
+        <li>Add, subtract, AND, OR, XOR, shifts and signed compare, with zero, negative, carry and signed-overflow flags</li>
+        <li>Checked all 524,288 input cases at 8 bits against an independent reference model, plus hand-picked corner cases</li>
+        <li>Found and fixed a carry bug caused by inverting an operand inside a widened expression</li>
+      </ul>
+      <div class="links"><a href="https://github.com/dannymeneses9/verilog-projects/tree/main/alu">Code and README on GitHub</a></div>
+    </article>
+
+    <article class="project">
+      <div class="top"><h3>Vending Machine FSM</h3><span class="date">Dec 2026</span></div>
+      <p class="summary">A Moore state machine for a 15-cent vending machine that takes nickels and dimes.</p>
+      <div class="tags"><span class="tag">Verilog</span><span class="tag">Icarus Verilog</span><span class="tag">GTKWave</span><span class="tag">Git</span></div>
+<div class="diagram">S0 (0¢) --N--> S5 --N--> S10 --N--> S15 (dispense)
+S0 --D--> S10,  S5 --D--> S15,  S10 --D--> S15</div>
+      <ul>
+        <li>Separate state register, next-state logic and output logic, with default assignments so no latches are inferred</li>
+        <li>A rising-edge detector makes a held coin count once</li>
+        <li>Tests cover exact payment, overpayment, idle hold, reset mid-sequence and a coin inserted during a dispense</li>
+      </ul>
+      <div class="links"><a href="https://github.com/dannymeneses9/verilog-projects/tree/main/vending-machine">Code and README on GitHub</a></div>
+    </article>
+
+    <article class="project">
+      <div class="top"><h3>Button Debouncer</h3><span class="date">Dec 2026</span></div>
+      <p class="summary">Turns a raw, bouncy push button into a clean level and a single pulse per press.</p>
+      <div class="tags"><span class="tag">Verilog</span><span class="tag">Icarus Verilog</span><span class="tag">GTKWave</span><span class="tag">Git</span></div>
+<div class="diagram">btn_in → [2-FF synchronizer] → [stability counter] → btn_out → [edge detector] → btn_rise</div>
+      <figure>
+        <img src="assets/debouncer-waveform.png" alt="GTKWave waveform showing a bouncing button input filtered into one clean press">
+        <figcaption>A bouncing input settles, and the debouncer registers exactly one press.</figcaption>
+      </figure>
+      <ul>
+        <li>Parameterized stability count; the synchronizer keeps metastability out of the rest of the design</li>
+        <li>Cycle-exact testbench for glitch and bounce rejection, confirmed to catch injected bugs</li>
+        <li>Stimulus changes on the falling clock edge and outputs are checked after the rising edge, so there are no testbench races</li>
+      </ul>
+      <div class="links"><a href="https://github.com/dannymeneses9/verilog-projects/tree/main/debouncer">Code and README on GitHub</a></div>
+    </article>
+
+    <p style="color: var(--muted); margin-top: 28px;"><b style="color: var(--text);">In progress:</b> running the UART on a Basys 3 FPGA board as an echo test with a PC terminal.</p>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <h2>How I verify designs</h2>
+    <div class="approach">
+      <div><b>Self-checking tests</b><span>Every testbench compares outputs to expected values on exact clock cycles and prints PASS or FAILED.</span></div>
+      <div><b>Bug injection</b><span>I break each design on purpose to confirm the testbench reports the failure.</span></div>
+      <div><b>Exhaustive data</b><span>The ALU runs every input against a reference model; the UART loopback sends all 256 bytes.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>HDL and verification</dt><dd>Verilog, self-checking testbenches, Icarus Verilog, GTKWave</dd>
+      <dt>Programming</dt><dd>C++, Python</dd>
+      <dt>Tools</dt><dd>Git, Linux (WSL), MATLAB, LTspice, Excel, Arduino</dd>
+      <dt>Hardware</dt><dd>Soldering, breadboarding</dd>
+      <dt>Spoken languages</dt><dd>English, Spanish (bilingual)</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="education" class="edu">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="top"><h3>University of Florida, Gainesville, FL</h3><span class="date">Expected May 2029</span></div>
+    <p><b>BS in Electrical Engineering</b>, GPA 3.82</p>
+    <p><b>Awards:</b> President's Honor Roll (Fall 2026), Dean's List (Fall 2025)</p>
+    <p><b>Activities:</b> IEEE, SHPE, Audio Engineering Society</p>
+    <h3 class="sub">Major coursework</h3>
+    <table class="courses">
+      <thead><tr><th>Course</th><th>Term</th><th>Grade</th></tr></thead>
+      <tbody>
+        <tr><td>Physics 2 with Calculus</td><td>Fall 2026</td><td class="g">A</td></tr>
+        <tr><td>Elementary Differential Equations</td><td>Fall 2026</td><td class="g">A</td></tr>
+        <tr><td>Intro to Electrical Engineering</td><td>Fall 2026</td><td class="g">A</td></tr>
+        <tr><td>C++ Programming for Engineers</td><td>Fall 2026</td><td class="g">A</td></tr>
+        <tr><td>Physics 2 Lab</td><td>Fall 2026</td><td class="g">A</td></tr>
+        <tr><td>Physics 1 Lab</td><td>Fall 2026</td><td class="g">A</td></tr>
+        <tr><td>Physics 1 with Calculus</td><td>Spring 2026</td><td class="g">A</td></tr>
+        <tr><td>Calculus 3</td><td>Spring 2026</td><td class="g">A</td></tr>
+        <tr><td>Calculus 2</td><td>Fall 2025</td><td class="g">B+</td></tr>
+        <tr><td>Digital Logic</td><td>Spring 2027</td><td class="g ip">In progress</td></tr>
+        <tr><td>Circuits 1</td><td>Spring 2027</td><td class="g ip">In progress</td></tr>
+        <tr><td>Programming Fundamentals 1</td><td>Spring 2027</td><td class="g ip">In progress</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>The best way to reach me is email: <a href="mailto:menesesdaniel@ufl.edu">menesesdaniel@ufl.edu</a></p>
+    <p style="font-size: 17px; color: var(--muted);">Also on <a href="https://www.linkedin.com/in/menesesdaniel1">LinkedIn</a> and <a href="https://github.com/dannymeneses9">GitHub</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Daniel Meneses · Gainesville, FL</div>
+</footer>
+
+</body>
+</html>
