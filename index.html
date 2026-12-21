@@ -105,6 +105,7 @@
   .tag { font-family: var(--mono); font-size: 12.5px; background: var(--accent-soft); color: var(--accent); padding: 3px 9px; border-radius: 4px; }
   .project .links { font-size: 15px; font-weight: 500; }
   figure { margin: 4px 0 18px; }
+  figure video { width: 100%; height: auto; border-radius: 6px; display: block; background: #000; }
   figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; display: block; }
   figcaption { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
   .diagram { font-family: var(--mono); font-size: 13.5px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; overflow-x: auto; white-space: pre; margin: 0 0 16px; }
@@ -194,7 +195,7 @@
     <h2>About</h2>
     <div class="about">
       <p>I'm an electrical engineering student at the University of Florida, and most of my time outside class goes into digital design in Verilog. I have been spending a lot of my free time building projects, and have been enjoying learning.</p>
-      <p>I build each design one block at a time and give every one a self-checking testbench. Then I break it on purpose to make sure the tests catch the bug. Right now, I'm bringing my UART up on a Basys 3 FPGA board.</p>
+      <p>I build each design one block at a time and give every one a self-checking testbench. Then I break it on purpose to make sure the tests catch the bug. My UART now runs on a Basys 3 FPGA board.</p>
       <p>Outside engineering, I captained my high school varsity soccer team and have worked at a busy restaurant for three years. Both taught me to stay calm and work as a team under pressure. I'm also a member of IEEE, SHPE and the Audio Engineering Society at UF.</p>
     </div>
   </div>
@@ -206,8 +207,12 @@
 
     <article class="project">
       <div class="top"><h3>UART Transmitter and Receiver</h3><span class="date">Dec 2026</span></div>
-      <p class="summary">The serial link an FPGA uses to talk to a PC: 8N1 frames at 115200 baud from a 100 MHz clock.</p>
-      <div class="tags"><span class="tag">Verilog</span><span class="tag">Icarus Verilog</span><span class="tag">GTKWave</span><span class="tag">Git</span></div>
+      <p class="summary">The serial link an FPGA uses to talk to a PC: 8N1 frames at 115200 baud from a 100 MHz clock. Verified in simulation, then run on a Basys 3 FPGA board.</p>
+      <div class="tags"><span class="tag">Verilog</span><span class="tag">Vivado</span><span class="tag">Basys 3 (Artix-7)</span><span class="tag">Icarus Verilog</span><span class="tag">GTKWave</span><span class="tag">Git</span></div>
+      <figure>
+        <video src="assets/uart-basys3-demo.mp4" poster="assets/uart-basys3-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Demo: text typed in a PC terminal echoes back from the Basys 3 board while the board's LEDs show each byte"></video>
+        <figcaption>Echo test on the Basys 3: each character typed in PuTTY goes to the FPGA, comes back on the screen, and shows up in binary on the 8 LEDs.</figcaption>
+      </figure>
       <figure>
         <img src="assets/uart-waveform.png" alt="GTKWave waveform of one UART frame: start bit, eight data bits LSB first, and stop bit on the tx line">
         <figcaption>One frame on the serial line in GTKWave: start bit, 8 data bits LSB first, stop bit.</figcaption>
@@ -218,6 +223,7 @@
         <li>Self-checking testbench for each module, plus a TX-to-RX loopback test over all 256 byte values</li>
         <li>Cycle-exact checks caught an off-by-one in the baud counter that stretched every bit by one clock</li>
         <li>Proved the tests catch bugs by breaking the design on purpose (MSB-first order, unlatched input, no glitch filter)</li>
+        <li>Brought it up on a Basys 3 in Vivado with a top module that echoes every received byte, shows it on the LEDs, and resets from a debounced button</li>
       </ul>
       <div class="links"><a href="https://github.com/dannymeneses9/verilog-projects/tree/main/uart">Code and README on GitHub</a></div>
     </article>
@@ -265,7 +271,6 @@ S0 --D--> S10,  S5 --D--> S15,  S10 --D--> S15</div>
       <div class="links"><a href="https://github.com/dannymeneses9/verilog-projects/tree/main/debouncer">Code and README on GitHub</a></div>
     </article>
 
-    <p style="color: var(--muted); margin-top: 28px;"><b style="color: var(--text);">In progress:</b> running the UART on a Basys 3 FPGA board as an echo test with a PC terminal.</p>
   </div>
 </section>
 
@@ -285,6 +290,7 @@ S0 --D--> S10,  S5 --D--> S15,  S10 --D--> S15</div>
     <h2>Skills</h2>
     <dl class="skills">
       <dt>HDL and verification</dt><dd>Verilog, self-checking testbenches, Icarus Verilog, GTKWave</dd>
+      <dt>FPGA</dt><dd>Vivado, Basys 3 (Artix-7)</dd>
       <dt>Programming</dt><dd>C++, Python</dd>
       <dt>Tools</dt><dd>Git, Linux (WSL), MATLAB, LTspice, Excel, Arduino</dd>
       <dt>Hardware</dt><dd>Soldering, breadboarding</dd>
