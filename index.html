@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daniel Meneses | Electrical Engineering, University of Florida</title>
 <meta name="claude:search" content="One-page personal portfolio website for an electrical engineering student, with Verilog hardware projects, waveforms, skills, education and contact links. Serif headings on a light page with green accents.">
-<meta name="description" content="Daniel Meneses, electrical engineering student at the University of Florida. Verilog RTL design and verification projects: UART, ALU, FSM, debouncer.">
+<meta name="description" content="Daniel Meneses, electrical engineering student at the University of Florida. Verilog RTL design and verification projects: market data parser, UART, ALU, FSM, debouncer.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://dannymeneses9.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dannymeneses9.github.io/">
 <meta property="og:title" content="Daniel Meneses | Electrical Engineering, University of Florida">
-<meta property="og:description" content="Verilog RTL design and verification projects: UART, ALU, FSM and debouncer, each with a self-checking testbench.">
+<meta property="og:description" content="Verilog RTL design and verification projects: market data parser, UART, ALU, FSM and debouncer, each with a self-checking testbench.">
 <meta property="og:image" content="https://dannymeneses9.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -195,7 +195,7 @@
     <h2>About</h2>
     <div class="about">
       <p>I'm an electrical engineering student at the University of Florida, and most of my time outside class goes into digital design in Verilog. I have been spending a lot of my free time building projects, and have been enjoying learning.</p>
-      <p>I build each design one block at a time and give every one a self-checking testbench. Then I break it on purpose to make sure the tests catch the bug. My UART now runs on a Basys 3 FPGA board.</p>
+      <p>I build each design one block at a time and give every one a self-checking testbench. Then I break it on purpose to make sure the tests catch the bug. My latest, a parser for Nasdaq market data messages, runs on a Basys 3 FPGA board and receives its data through the UART I built before it.</p>
       <p>Outside engineering, I captained my high school varsity soccer team and have worked at a busy restaurant for three years. Both taught me to stay calm and work as a team under pressure. I'm also a member of IEEE, SHPE and the Audio Engineering Society at UF.</p>
     </div>
   </div>
@@ -204,6 +204,25 @@
 <section id="projects">
   <div class="wrap">
     <h2>Projects</h2>
+
+    <article class="project">
+      <div class="top"><h3>Market Data Parser</h3><span class="date">Dec 2026</span></div>
+      <p class="summary">Decodes messages in Nasdaq's TotalView-ITCH 5.0 format into fields like side, shares, stock and price. Verified in simulation, then run on a Basys 3 FPGA board.</p>
+      <div class="tags"><span class="tag">Verilog</span><span class="tag">Vivado</span><span class="tag">Basys 3 (Artix-7)</span><span class="tag">Python</span><span class="tag">Icarus Verilog</span><span class="tag">GTKWave</span><span class="tag">Git</span></div>
+      <figure>
+        <video src="assets/parser-basys3-demo.mp4" poster="assets/parser-basys3-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Demo: a PC script sends five market data messages, and the Basys 3 board shows each price on its 7-segment display and each message type on its LEDs"></video>
+        <figcaption>A PC script sends five example messages. The board shows the price of the last add order on the 7-segment display and the message type in binary (ASCII) on the LEDs.</figcaption>
+      </figure>
+      <div class="diagram">PC -&gt; UART -&gt; framer -&gt; field extractor -&gt; binary to decimal -&gt; 7-segment display</div>
+      <ul>
+        <li>Framer state machine finds where each message starts and ends from its 2-byte length</li>
+        <li>Field extractor handles add, execute, cancel and delete messages and ignores unknown types</li>
+        <li>Converts prices to decimal digits with the double dabble method, one bit per clock and no division</li>
+        <li>Self-checking testbench for each new block, confirmed to catch bugs by breaking the design on purpose</li>
+        <li>Reuses my UART receiver and button debouncer on the board</li>
+      </ul>
+      <div class="links"><a href="https://github.com/dannymeneses9/market-data-parser">Code and README on GitHub</a></div>
+    </article>
 
     <article class="project">
       <div class="top"><h3>UART Transmitter and Receiver</h3><span class="date">Dec 2026</span></div>
